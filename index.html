@@ -308,13 +308,27 @@ table tfoot td:nth-last-child(2) {
   }
 }
 </style>
+<style>
+/* Christmas decoration: confined to the unused desktop margins. */
+.christmas-edition { color:#a7d8ef; }
+.christmas-snow { display:none; position:fixed; top:0; bottom:0; width:calc((100vw - 1100px)/2); overflow:hidden; pointer-events:none; user-select:none; }
+.christmas-snow.left { left:0; }
+.christmas-snow.right { right:0; }
+.christmas-snow span { position:absolute; top:-2rem; color:#e1f3ff; opacity:.65; text-shadow:0 0 5px #9ed8ff; animation:christmas-fall linear infinite; }
+@keyframes christmas-fall { from { transform:translate(0,-2rem) rotate(0deg); } to { transform:translate(12px,calc(100vh + 4rem)) rotate(180deg); } }
+@media screen and (min-width:1200px) { .christmas-snow { display:block; } }
+@media (prefers-reduced-motion:reduce), print { .christmas-snow { display:none !important; } }
+@media print { .christmas-edition { display:none; } }
+</style>
 </head>
 <body>
+<div class="christmas-snow left" aria-hidden="true"><span style="left:5%;font-size:10px;animation-duration:12s;animation-delay:-0s">&#10052;</span><span style="left:42%;font-size:17px;animation-duration:15s;animation-delay:-7s">&#10053;</span><span style="left:79%;font-size:24px;animation-duration:18s;animation-delay:-14s">&#183;</span><span style="left:38%;font-size:16px;animation-duration:21s;animation-delay:-21s">&#10052;</span><span style="left:75%;font-size:23px;animation-duration:24s;animation-delay:-5s">&#10053;</span><span style="left:34%;font-size:15px;animation-duration:14s;animation-delay:-12s">&#183;</span><span style="left:71%;font-size:22px;animation-duration:17s;animation-delay:-19s">&#10052;</span><span style="left:30%;font-size:14px;animation-duration:20s;animation-delay:-3s">&#10053;</span><span style="left:67%;font-size:21px;animation-duration:23s;animation-delay:-10s">&#183;</span><span style="left:26%;font-size:13px;animation-duration:13s;animation-delay:-17s">&#10052;</span><span style="left:63%;font-size:20px;animation-duration:16s;animation-delay:-1s">&#10053;</span><span style="left:22%;font-size:12px;animation-duration:19s;animation-delay:-8s">&#183;</span><span style="left:59%;font-size:19px;animation-duration:22s;animation-delay:-15s">&#10052;</span><span style="left:18%;font-size:11px;animation-duration:12s;animation-delay:-22s">&#10053;</span><span style="left:55%;font-size:18px;animation-duration:15s;animation-delay:-6s">&#183;</span></div>
+<div class="christmas-snow right" aria-hidden="true"><span style="left:18%;font-size:10px;animation-duration:12s;animation-delay:-4s">&#10052;</span><span style="left:55%;font-size:17px;animation-duration:15s;animation-delay:-11s">&#10053;</span><span style="left:14%;font-size:24px;animation-duration:18s;animation-delay:-18s">&#183;</span><span style="left:51%;font-size:16px;animation-duration:21s;animation-delay:-2s">&#10052;</span><span style="left:10%;font-size:23px;animation-duration:24s;animation-delay:-9s">&#10053;</span><span style="left:47%;font-size:15px;animation-duration:14s;animation-delay:-16s">&#183;</span><span style="left:6%;font-size:22px;animation-duration:17s;animation-delay:-0s">&#10052;</span><span style="left:43%;font-size:14px;animation-duration:20s;animation-delay:-7s">&#10053;</span><span style="left:80%;font-size:21px;animation-duration:23s;animation-delay:-14s">&#183;</span><span style="left:39%;font-size:13px;animation-duration:13s;animation-delay:-21s">&#10052;</span><span style="left:76%;font-size:20px;animation-duration:16s;animation-delay:-5s">&#10053;</span><span style="left:35%;font-size:12px;animation-duration:19s;animation-delay:-12s">&#183;</span><span style="left:72%;font-size:19px;animation-duration:22s;animation-delay:-19s">&#10052;</span><span style="left:31%;font-size:11px;animation-duration:12s;animation-delay:-3s">&#10053;</span><span style="left:68%;font-size:18px;animation-duration:15s;animation-delay:-10s">&#183;</span></div>
   <div class="wrap">
     <header>
       <div class="header-left">
-        <h1>MediCalc-Vet Testversion <span id="app-version" style="font-size:12px; font-weight:normal; color:#9ca3af; margin-left:8px;">v3.0</span></h1>
-        <div class="sub">Getrennte Profile (Hund, Katze, …), lokale Speicherung, Export/Import.</div>
+        <h1>MediCalc-Vet Testversion <span id="app-version" style="font-size:12px; font-weight:normal; color:#9ca3af; margin-left:8px;">v3.2</span></h1>
+        <div class="sub">Getrennte Profile (Hund, Katze, …), lokale Speicherung, Export/Import. <span class="christmas-edition">&#10052; Weihnachtsedition</span></div>
       </div>
       
 <div class="logo-wrap" title="Praxis-Logo">
@@ -953,7 +967,7 @@ if ('serviceWorker' in navigator) {
       <button class="btn-x" id="version-modal-x" aria-label="Popup schließen">✕</button>
     </header>
     <div class="modal-body">
-      <p>Die Testversion lädt verfügbare Updates beim Öffnen automatisch und zeigt hier einmalig die Neuerungen.</p>
+      <p>Weihnachtsedition: Dezenter Schneefall an beiden Bildschirmrändern auf großen Displays. Die Dosierungsberechnungen und gespeicherten Daten bleiben unverändert.</p>
     </div>
     <div class="modal-actions">
       <button class="btn-close" id="version-modal-close">OK</button>
