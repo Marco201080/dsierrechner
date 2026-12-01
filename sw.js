@@ -1,49 +1,9 @@
-const CACHE_VERSION = 'v2.2';
-const CACHE_NAME = `mediCalc-cache-${CACHE_VERSION}`;
-const CORE_ASSETS = [
-  './',
-  './index.html?v=2.2',
-  './manifest.webmanifest?v=2.2'
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.map((k) => (k.startsWith('mediCalc-cache-') && k !== CACHE_NAME) ? caches.delete(k) : null))
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-
-  // Network-first for HTML
-  if (req.headers.get('accept') && req.headers.get('accept').includes('text/html')) {
-    event.respondWith(
-      fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-        return res;
-      }).catch(() => caches.match(req).then((c) => c || caches.match('./')))
-    );
-    return;
-  }
-
-  // Cache-first for other requests
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-        return res;
-      });
-    })
-  );
+const CACHE_NAME='mediCalc-cache-v3.14';
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mediCalc-cache-')&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+ const r=e.request,u=new URL(r.url);
+ if(r.method!=='GET'||u.origin!==self.location.origin||r.headers.has('authorization'))return;
+ if(r.mode==='navigate'||(r.headers.get('accept')||'').includes('text/html')){e.respondWith(fetch(r,{cache:'no-store'}).catch(()=>new Response('Für die Lizenzprüfung ist eine Internetverbindung erforderlich.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})));return;}
+ e.respondWith(fetch(r).then(async v=>{if(v.ok){const c=await caches.open(CACHE_NAME);await c.put(r,v.clone());}return v;}).catch(async()=>await caches.match(r)||Response.error()));
 });
