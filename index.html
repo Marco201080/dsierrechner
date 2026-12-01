@@ -371,11 +371,11 @@ html.winter-off .winter-stars,html.winter-off .christmas-snow,html.winter-off .f
 @media (prefers-reduced-motion:reduce) { .festive-lights .festive-glow { animation:none; opacity:.8; } }
 </style>
 <style>
-#winter-toolbar { display:flex; justify-content:flex-end; margin:4px 0 8px; position:relative; }
-#winter-toolbar #winter-toggle { display:inline-flex!important; align-items:center; justify-content:center; min-height:30px; padding:5px 12px; font-size:13px!important; font-weight:600; color:#ffe3a1; border:1px solid #b99554; border-radius:8px; background:#222030; white-space:nowrap; }
-#winter-toolbar #winter-toggle[aria-pressed="false"] { color:#d1d5db; border-color:#64748b; background:#111827; }
-#winter-toolbar #winter-toggle:focus-visible { outline:2px solid #ffe3a1; outline-offset:2px; }
-@media print { #winter-toolbar { display:none!important; } }
+.actions { flex-wrap:wrap; gap:4px; }
+@media print { .actions #winter-toggle { display:none!important; } }
+.actions #winter-toggle { display:inline-flex!important; align-items:center; justify-content:center; min-height:30px; padding:5px 12px; font-size:13px!important; font-weight:600; color:#ffe3a1; border:1px solid #b99554; border-radius:8px; background:#222030; white-space:nowrap; }
+.actions #winter-toggle[aria-pressed="false"] { color:#d1d5db; border-color:#64748b; background:#111827; }
+.actions #winter-toggle:focus-visible { outline:2px solid #ffe3a1; outline-offset:2px; }
 </style>
 </head>
 <body>
@@ -387,7 +387,7 @@ html.winter-off .winter-stars,html.winter-off .christmas-snow,html.winter-off .f
   <div class="wrap">
     <header>
       <div class="header-left">
-        <h1>MediCalc-Vet Testversion <span id="app-version" style="font-size:12px; font-weight:normal; color:#9ca3af; margin-left:8px;">v3.10</span></h1>
+        <h1>MediCalc-Vet Testversion <span id="app-version" style="font-size:12px; font-weight:normal; color:#9ca3af; margin-left:8px;">v3.11</span></h1>
         <div class="sub">Getrennte Profile (Hund, Katze, …), lokale Speicherung, Export/Import.</div>
       </div>
       
@@ -406,11 +406,12 @@ html.winter-off .winter-stars,html.winter-off .christmas-snow,html.winter-off .f
   </div>
 </div>
 <div class="actions">
+        <button type="button" class="btn ghost" id="winter-toggle" aria-pressed="true">Weihnachtsdeko: An</button>
         
         <button class="btn ghost" id="btn-print" title="Drucken / PDF erstellen">🖨️ Drucken</button>
       </div>
     </header>
-    <div id="winter-toolbar"><button type="button" class="btn ghost" id="winter-toggle" aria-pressed="true">Weihnachtsdeko: An</button></div>
+    
 
     <!-- Stammdaten + Speicher-Toolbar (kompakt) -->
     <div class="card" style="margin-bottom:8px;">
@@ -1029,7 +1030,7 @@ if ('serviceWorker' in navigator) {
       <button class="btn-x" id="version-modal-x" aria-label="Popup schließen">✕</button>
     </header>
     <div class="modal-body">
-      <p>Der Schalter für die Weihnachtsdekoration befindet sich jetzt gut sichtbar in einer eigenen Zeile direkt unter dem Kopfbereich, oberhalb der Stammdaten. Weihnachtsdekoration, Berechnungen und gespeicherte Daten bleiben unverändert.</p>
+      <p>Der goldfarben hinterlegte Schalter für die Weihnachtsdekoration steht wieder direkt vor dem Drucken-Button. Weihnachtsdekoration, Berechnungen und gespeicherte Daten bleiben unverändert.</p>
     </div>
     <div class="modal-actions">
       <button class="btn-close" id="version-modal-close">OK</button>
