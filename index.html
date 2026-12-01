@@ -370,6 +370,13 @@ html.winter-off .winter-stars,html.winter-off .christmas-snow,html.winter-off .f
 }
 @media (prefers-reduced-motion:reduce) { .festive-lights .festive-glow { animation:none; opacity:.8; } }
 </style>
+<style>
+#winter-toolbar { display:flex; justify-content:flex-end; margin:4px 0 8px; position:relative; }
+#winter-toolbar #winter-toggle { display:inline-flex!important; align-items:center; justify-content:center; min-height:30px; padding:5px 12px; font-size:13px!important; font-weight:600; color:#ffe3a1; border:1px solid #b99554; border-radius:8px; background:#222030; white-space:nowrap; }
+#winter-toolbar #winter-toggle[aria-pressed="false"] { color:#d1d5db; border-color:#64748b; background:#111827; }
+#winter-toolbar #winter-toggle:focus-visible { outline:2px solid #ffe3a1; outline-offset:2px; }
+@media print { #winter-toolbar { display:none!important; } }
+</style>
 </head>
 <body>
 <div class="winter-stars left" aria-hidden="true"><span style="left:8%;top:5%;font-size:19px;animation-duration:8s;animation-delay:-0.0s">&#10022;</span><span style="left:45%;top:28%;font-size:9px;animation-duration:11s;animation-delay:-2.7s">&#183;</span><span style="left:82%;top:51%;font-size:12px;animation-duration:7s;animation-delay:-5.4s">&#183;</span><span style="left:43%;top:74%;font-size:8px;animation-duration:13s;animation-delay:-8.1s">&#183;</span><span style="left:80%;top:11%;font-size:15px;animation-duration:9s;animation-delay:-10.8s">&#10022;</span><span style="left:41%;top:34%;font-size:10px;animation-duration:12s;animation-delay:-13.5s">&#183;</span><span style="left:78%;top:57%;font-size:7px;animation-duration:10s;animation-delay:-16.2s">&#183;</span><span style="left:39%;top:80%;font-size:12px;animation-duration:14s;animation-delay:-18.9s">&#183;</span><span style="left:76%;top:17%;font-size:19px;animation-duration:8s;animation-delay:-21.6s">&#10022;</span><span style="left:37%;top:40%;font-size:9px;animation-duration:11s;animation-delay:-24.3s">&#183;</span><span style="left:74%;top:63%;font-size:12px;animation-duration:7s;animation-delay:-27.0s">&#183;</span><span style="left:35%;top:86%;font-size:8px;animation-duration:13s;animation-delay:-29.7s">&#183;</span><span style="left:72%;top:23%;font-size:15px;animation-duration:9s;animation-delay:-32.4s">&#10022;</span><span style="left:33%;top:46%;font-size:10px;animation-duration:12s;animation-delay:-35.1s">&#183;</span><i class="winter-meteor"></i></div>
@@ -380,7 +387,7 @@ html.winter-off .winter-stars,html.winter-off .christmas-snow,html.winter-off .f
   <div class="wrap">
     <header>
       <div class="header-left">
-        <h1>MediCalc-Vet Testversion <span id="app-version" style="font-size:12px; font-weight:normal; color:#9ca3af; margin-left:8px;">v3.9</span></h1>
+        <h1>MediCalc-Vet Testversion <span id="app-version" style="font-size:12px; font-weight:normal; color:#9ca3af; margin-left:8px;">v3.10</span></h1>
         <div class="sub">Getrennte Profile (Hund, Katze, …), lokale Speicherung, Export/Import.</div>
       </div>
       
@@ -399,10 +406,11 @@ html.winter-off .winter-stars,html.winter-off .christmas-snow,html.winter-off .f
   </div>
 </div>
 <div class="actions">
-        <button type="button" class="btn ghost" id="winter-toggle" aria-pressed="true">Weihnachtsdeko: An</button>
+        
         <button class="btn ghost" id="btn-print" title="Drucken / PDF erstellen">🖨️ Drucken</button>
       </div>
     </header>
+    <div id="winter-toolbar"><button type="button" class="btn ghost" id="winter-toggle" aria-pressed="true">Weihnachtsdeko: An</button></div>
 
     <!-- Stammdaten + Speicher-Toolbar (kompakt) -->
     <div class="card" style="margin-bottom:8px;">
@@ -1021,7 +1029,7 @@ if ('serviceWorker' in navigator) {
       <button class="btn-x" id="version-modal-x" aria-label="Popup schließen">✕</button>
     </header>
     <div class="modal-body">
-      <p>Die warmweiße Lichterkette leuchtet jetzt mit einem sanft wachsenden und verblassenden Lichtschein pro Glühbirne. Die übrige Weihnachtsdekoration, Berechnungen und gespeicherten Daten bleiben unverändert.</p>
+      <p>Der Schalter für die Weihnachtsdekoration befindet sich jetzt gut sichtbar in einer eigenen Zeile direkt unter dem Kopfbereich, oberhalb der Stammdaten. Weihnachtsdekoration, Berechnungen und gespeicherte Daten bleiben unverändert.</p>
     </div>
     <div class="modal-actions">
       <button class="btn-close" id="version-modal-close">OK</button>
