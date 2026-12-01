@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MediCalc-Vet – Profile (v5.2)</title>
+  <title>MediCalc-Vet – Testversion</title>
   <style>
     :root { --bg:#0f172a; --panel:#111827; --ink:#e5e7eb; --muted:#9ca3af; --accent:#22c55e; --danger:#ef4444; --sep:rgba(255,255,255,.10); }
     * { box-sizing: border-box; }
@@ -313,7 +313,7 @@ table tfoot td:nth-last-child(2) {
   <div class="wrap">
     <header>
       <div class="header-left">
-        <h1>MediCalc-Vet <span style="font-size:12px; font-weight:normal; color:#9ca3af; margin-left:8px;">v2.1</span></h1>
+        <h1>MediCalc-Vet Testversion <span id="app-version" style="font-size:12px; font-weight:normal; color:#9ca3af; margin-left:8px;">v3.0</span></h1>
         <div class="sub">Getrennte Profile (Hund, Katze, …), lokale Speicherung, Export/Import.</div>
       </div>
       
@@ -949,16 +949,11 @@ if ('serviceWorker' in navigator) {
 <div id="version-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="version-modal-title">
   <div id="version-modal">
     <header>
-      <h3 id="version-modal-title">Neuerungen – Version&nbsp;2.1</h3>
+      <h3 id="version-modal-title">Neuerungen – Version&nbsp;<span id="release-number"></span></h3>
       <button class="btn-x" id="version-modal-x" aria-label="Popup schließen">✕</button>
     </header>
     <div class="modal-body">
-      <p>Dieses Fenster erscheint nur beim ersten Start nach einem Update.</p>
-      <ul>
-        <li>Versionsnummer geändert auf 2.1</li>
-        <li>Logo-Feld vergrößert und mittig zwischen Programmnamen und Drucken positioniert</li>
-        <li>Header-Layout optimiert (saubere Ausrichtung mit Grid)</li>
-    </ul>
+      <p>Die Testversion lädt verfügbare Updates beim Öffnen automatisch und zeigt hier einmalig die Neuerungen.</p>
     </div>
     <div class="modal-actions">
       <button class="btn-close" id="version-modal-close">OK</button>
@@ -968,8 +963,35 @@ if ('serviceWorker' in navigator) {
 
 <script>
 (function() {
-  const CURRENT_VERSION = '2.1';
-  const KEY = 'mediCalcVet_seen_version_' + CURRENT_VERSION;
+  const versionSelector = '#app-version';
+  const CURRENT_VERSION = document.querySelector(versionSelector).textContent.trim().slice(1);
+  document.getElementById('release-number').textContent = CURRENT_VERSION;
+
+  async function checkForUpdate() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('updateCheck', Date.now().toString());
+      const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+      if (!response.ok) return;
+      const published = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const label = published.querySelector(versionSelector)?.textContent.trim();
+      if (!/^v\d+(?:\.\d+)*$/.test(label)) return;
+      const version = label.slice(1);
+      const currentParts = CURRENT_VERSION.split('.').map(Number);
+      const publishedParts = version.split('.').map(Number);
+      for (let i = 0; i < Math.max(currentParts.length, publishedParts.length); i++) {
+        const difference = (publishedParts[i] || 0) - (currentParts[i] || 0);
+        if (!difference) continue;
+        if (difference > 0) return url;
+        break;
+      }
+    } catch {
+      // Bei fehlender Verbindung bleibt die geöffnete App nutzbar.
+    }
+  }
+
+  const KEY = 'dsierrechner_seen_version_' + CURRENT_VERSION;
 
   function showModal() {
     const backdrop = document.getElementById('version-modal-backdrop');
@@ -993,25 +1015,25 @@ if ('serviceWorker' in navigator) {
     if (b2) b2.addEventListener('click', () => { markSeen(); hideModal(); });
   }
 
-  // Only show once per version on this device/browser
-  let seen = null;
-  try { seen = localStorage.getItem(KEY); } catch (e) {}
-
-  if (!seen) {
-    // Defer until DOM ready
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => { wire(); showModal(); }, { once: true });
-    } else {
-      wire(); showModal();
+  async function start() {
+    wire();
+    let edited = false;
+    const markEdited = () => { edited = true; };
+    document.addEventListener('input', markEdited, true);
+    document.addEventListener('click', markEdited, true);
+    const update = await checkForUpdate();
+    document.removeEventListener('input', markEdited, true);
+    document.removeEventListener('click', markEdited, true);
+    if (update && !edited) {
+      location.replace(update.href);
+      return;
     }
-  } else {
-    // ensure listeners still exist (no show)
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', wire, { once: true });
-    } else {
-      wire();
-    }
+    let seen = null;
+    try { seen = localStorage.getItem(KEY); } catch (e) {}
+    if (!seen) showModal();
   }
+
+  start();
 })();
 </script>
 
