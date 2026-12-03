@@ -15,8 +15,8 @@ Empfänger: Hostinganbieter [Produktionsanbieter festlegen]; Supabase (Authentif
 Lokale Speicherung: Medikamentenprofile, Einstellungen, lokale Sicherungen, Sitzungsdaten und signierte Offline-Lizenz werden im Browser gespeichert. Erforderliche Speicherung nach § 25 Abs. 2 Nr. 2 TDDDG; optionale Funktionen gesondert bewerten. Keine personenbezogenen Angaben zu Tierhaltern in Freitextfeldern eingeben. Lokale Daten durch Export sichern; Browserdatenlöschung kann sie entfernen. Vor Freigabe sämtliche Netzwerkzugriffe, externe Ressourcen, Telemetrie und Speicherzugriffe auditieren; keine pauschale Zusicherung vollständiger lokaler Verarbeitung ohne Audit.
 Speicherdauer: Kontodaten bis Vertragsende bzw. Löschantrag, soweit keine gesetzlichen Pflichten oder berechtigte Rechtsverteidigung entgegenstehen; konkrete Fristen für Logs, Backups, Zahlungs- und Vertragsdaten noch festlegen. Betroffenenrechte: Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch gegen Verarbeitung nach lit. f, gegebenenfalls Widerruf von Einwilligungen sowie Beschwerde bei einer Datenschutzaufsichtsbehörde. Zuständige Behörde und Kontakt ergänzen. Automatisierte Lizenzprüfung erläutern; Auswirkungen und Art. 22 DSGVO prüfen. Verfahren für Löschung, Auskunft und Datenexport vor Freigabe testen.
 
-## AGB und Lizenzbedingungen – B2B-Entwurf
-1. Angebot ausschließlich an Unternehmer im Sinne von § 14 BGB, die in der Tiermedizin beruflich tätig sind. Geschäftliche Nutzung muss vor Bestellung bestätigt und angemessen plausibilisiert werden. Bis zur tatsächlichen Umsetzung keine B2B-Ausnahme voraussetzen.
+## AGB und Lizenzbedingungen – B2B und B2C (Entwurf)
+1. Angebot an Unternehmer und Verbraucher. Die Software ist eine tiermedizinische Rechenhilfe, keine Anleitung zur eigenständigen Arzneimittelanwendung durch Laien. Gesetzliche Verbraucherrechte bleiben unberührt.
 2. MediCalc-Vet dient der rechnerischen Unterstützung tiermedizinischer Fachkräfte. Umfang: freigegebene Funktionen laut Leistungsbeschreibung. Vertragspartner ist der im Impressum benannte Anbieter.
 3. Kostenlose Testphase 30 Tage, ohne automatische Zahlung. Danach endet der Testzugang, sofern keine kostenpflichtige oder kostenlose Sonderlizenz besteht.
 4. Monatslizenz 5,99 EUR je Monat; wiederkehrende Zahlung; Kündigung zum Ende des bezahlten Abrechnungszeitraums über Kontoverwaltung oder Kontakt. Dauerlizenz 99,99 EUR einmalig; kein wiederkehrendes Entgelt. Preise als Endpreise vorgesehen; Umsatzsteuerstatus und Rechnungstexte vor Verkaufsstart klären.
@@ -25,17 +25,27 @@ Speicherdauer: Kontodaten bis Vertragsende bzw. Löschantrag, soweit keine geset
 7. Bei fehlgeschlagener Zahlung: Mitteilung, Möglichkeit zur Aktualisierung der Zahlungsmethode; Zugang nach Maßgabe der vereinbarten bezahlten Nutzungsdauer und gesetzlichen Rechte. Export der eigenen Daten und Wiederherstellung des Zugangs nach erfolgreicher Zahlung vor Freigabe testen.
 8. Nutzer sichern ihre lokal gespeicherten Profile regelmäßig. Der Anbieter bleibt für seine vertraglichen Pflichten verantwortlich. Gesetzliche Mängelrechte gelten; Haftung für Vorsatz, grobe Fahrlässigkeit, Verletzung von Leben, Körper oder Gesundheit und zwingende Haftung bleibt unbeschränkt. Keine pauschale Haftungsfreizeichnung. Weitere Haftungsregelungen juristisch prüfen.
 9. Medizinische Zweckbestimmung: ausschließlich tiermedizinische Rechenhilfe, nicht zur Humanmedizin. Vor Anwendung müssen Tierart, Gewicht, Einheit, Konzentration, Dosierung, Eignung und Ergebnis anhand zugelassener Fachinformationen und tierärztlicher Anordnung unabhängig kontrolliert werden. Keine eigenständige Therapieentscheidung durch die Software. Fachliche Validierung, dokumentierte Referenzfälle, Grenzwerte und Versionsfreigabe erforderlich. Keine Änderungen vorhandener Rechenformeln ohne Freigabe.
-10. Falls Verbraucher zugelassen werden, vorab separate Verbraucherbedingungen, Pflichtinformationen, Widerrufsbelehrung und ggf. elektronische Widerrufsfunktion, gesetzeskonforme Bestell- und Kündigungsfunktion sowie Aktualisierungspflichten implementieren. Keine Beschränkung gesetzlicher Rechte durch diese Entwurfsfassung.
+10. Verbraucher: gesetzliche Widerrufsrechte, Mängelrechte und Aktualisierungspflichten gemäß §§ 327 ff. BGB bleiben unberührt. Vor Freigabe Pflichtinformationen, Widerrufsbelehrung, Musterformular und elektronische Widerrufsfunktion gemäß § 356a BGB implementieren. Kein pauschales Erlöschen des Widerrufsrechts bei Freischaltung; Vertragsart (digitale Dienstleistung oder digitaler Inhalt) und Voraussetzungen gemäß § 356 BGB juristisch prüfen. Bestellbutton und Vertragsbestätigung gemäß §§ 312j, 312f BGB prüfen. Kündigungsfunktion nach § 312k BGB ständig und leicht zugänglich gestalten; Zugang nicht allein von Anmeldung abhängig machen.
 
 ## Freigabesperren
-- Anbieteridentität, Geschäftsadresse, Kontakt, Gewerbe/Steuerstatus und Zielmarkt bestätigen.
+- Zielmarkt B2B und B2C bestätigt. Anbieterdaten im privaten Gespräch vorhanden, bewusst nicht in öffentliches Repository übernommen. Gewerbe noch nicht angemeldet; steuerliche Erfassung und Umsatzsteuerstatus vor Verkaufsstart klären.
 - Kommerziell zulässiges Hosting mit Datenschutzvertrag und Produktionsumgebung; GitHub nur Quellcode/Test.
 - Datenschutzinventar, Verträge, Fristen, Löschprozesse, klinische Validierung und Produkthaftungs-/Versicherungsprüfung.
-- B2B-Kaufbestätigung, AGB-Versionierung und Nachweis der Zustimmung; Rechtsprüfung.
+- Verbraucherpflichtinformationen, AGB-Versionierung, Nachweis der Zustimmung, Widerrufs- und Kündigungsfunktion, Vertragsbestätigung und Rechtsprüfung.
 - Dauerlizenz-Betriebsmodell, Geräte-/Nutzerumfang und Support definieren.
 - Folgezahlung, Wiederkauf, Offline-Ablauf, Backup/Export vollständig testen; keine Live-Zahlungen vor Freigabe.
 
+## Technische Anforderungen an Widerruf (vor Live-Freigabe)
+- Gut sichtbare, leicht zugängliche Funktion während der Widerrufsfrist; eindeutige Beschriftung „Vertrag widerrufen“ und separate Bestätigung „Widerruf bestätigen“ oder gleichwertig.
+- Name, Vertragsidentifikation und elektronischen Kontakt für Bestätigung abfragen; keine unnötigen Hürden.
+- Unverzügliche Bestätigung auf dauerhaftem Datenträger mit Inhalt sowie Datum und Uhrzeit des Eingangs. Serverseitige Speicherung, Missbrauchsschutz, Bearbeitungsprozess, Rückzahlung und Lizenzstatus getrennt testen.
+- Kündigung und Widerruf sind getrennte Prozesse. Keine echten Käufe vor vollständiger Umsetzung und Prüfung.
+
 ## Quellen
+- https://www.gesetze-im-internet.de/bgb/__356a.html
+- https://www.gesetze-im-internet.de/gewo/__14.html
+- https://www.gesetze-im-internet.de/bgb/__312f.html
+- https://www.gesetze-im-internet.de/bgb/__327f.html
 - https://www.gesetze-im-internet.de/ddg/__5.html
 - https://www.gesetze-im-internet.de/bgb/__312k.html
 - https://www.gesetze-im-internet.de/bgb/__312j.html
